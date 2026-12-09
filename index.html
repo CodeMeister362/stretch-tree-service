@@ -240,6 +240,7 @@ textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wood);background:#fff}
 .bad{border-color:#b3412b!important}
 .err{color:#b3412b;font-size:13px;min-height:0}
+.count{font-size:12.5px;color:#7b7f70;align-self:flex-end;margin-top:-4px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
 .checks label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid #cfc8b6;padding:10px 14px;min-height:44px;cursor:pointer;background:#fbf9f4}
 .checks input{width:18px;height:18px;min-height:0;accent-color:var(--wood)}
@@ -268,17 +269,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wood);ba
         <h2>Request a quote</h2>
         <p class="sub">Fields marked <em style="color:var(--wood);font-style:normal">*</em> are required.</p>
         <div class="f2">
-          <div class="fld"><label for="q-name">Name <em>*</em></label><input id="q-name" name="name" autocomplete="name" required><span class="err"></span></div>
-          <div class="fld"><label for="q-phone">Phone <em>*</em></label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required><span class="err"></span></div>
+          <div class="fld"><label for="q-name">Name <em>*</em></label><input id="q-name" name="name" autocomplete="name" required minlength="2" maxlength="60" spellcheck="false"><span class="err"></span></div>
+          <div class="fld"><label for="q-phone">Phone <em>*</em></label><input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="14" maxlength="14" placeholder="(541) 555-0123"><span class="err"></span></div>
         </div>
         <div class="f2">
-          <div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"><span class="err"></span></div>
+          <div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" spellcheck="false"><span class="err"></span></div>
           <div class="fld"><label for="q-town">Town <em>*</em></label>
             <select id="q-town" name="town" required><option value="">Choose…</option><option>Hood River</option><option>White Salmon</option><option>The Dalles</option><option>Underwood</option><option>Trout Lake</option><option>Odell</option><option>Parkdale</option><option>Bingen</option><option>Lyle</option><option>Mosier</option><option>Carson</option><option>Stevenson</option><option>Cascade Locks</option><option>Other</option></select><span class="err"></span></div>
         </div>
         <div class="fld"><label>What do you need?</label><div class="checks" id="q-svc"><label><input type="checkbox" name="services" value="Tree Removal">Tree Removal</label><label><input type="checkbox" name="services" value="Hazard Tree Removal">Hazard Tree Removal</label><label><input type="checkbox" name="services" value="Tree Trimming">Tree Trimming</label><label><input type="checkbox" name="services" value="Stump Grinding">Stump Grinding</label><label><input type="checkbox" name="services" value="Lot Clearing">Lot Clearing</label><label><input type="checkbox" name="services" value="Storm &amp; Emergency">Storm &amp; Emergency</label></div></div>
-        <div class="fld"><label for="q-msg">About the job <em>*</em></label><textarea id="q-msg" name="message" placeholder="Size and type of tree, how close to the house, access for equipment…" required></textarea><span class="err"></span></div>
-        <div class="fld"><label for="q-photo">Photo (optional, under 8 MB)</label><input id="q-photo" name="photo" type="file" accept="image/*" style="padding:10px"><span class="err"></span></div>
+        <div class="fld"><label for="q-msg">About the job <em>*</em></label><textarea id="q-msg" name="message" placeholder="Size and type of tree, how close to the house, access for equipment…" required minlength="10" maxlength="1500"></textarea><span class="err"></span><span class="count" id="q-count">0 / 1500</span></div>
+        <div class="fld"><label for="q-photo">Photo (optional, under 8 MB)</label><input id="q-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" style="padding:10px"><span class="err"></span></div>
         <button class="btn" id="q-send" type="submit" style="width:100%">Send Quote Request</button>
         <p class="formnote">Prefer to talk? Call (541) 399-4222.</p>
       </form>
@@ -303,78 +304,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 <footer><div class="wrap"><span>© 2026 Stretch Tree Service · Licensed &amp; Insured · OR CCB #263245 · WA&nbsp;L&amp;I #STRETTS745L6</span><span>Hood River · White Salmon · The Dalles · Columbia Gorge</span></div></footer>
 
-<script>
-{
-const IC={
- removal:'<path d="M16 3 6 17h5l-3 6h16l-3-6h5Z" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="M16 23v6M4 29h24" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/>',
- trim:'<circle cx="9" cy="23" r="4" fill="none" stroke="#d69a63" stroke-width="2"/><circle cx="23" cy="23" r="4" fill="none" stroke="#d69a63" stroke-width="2"/><path d="M11.5 20 24 4M20.5 20 8 4" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/>',
- stump:'<ellipse cx="16" cy="12" rx="11" ry="5" fill="none" stroke="#d69a63" stroke-width="2"/><ellipse cx="16" cy="12" rx="5" ry="2" fill="none" stroke="#d69a63" stroke-width="1.5"/><path d="M5 12v10c0 3 5 5 11 5s11-2 11-5V12" fill="none" stroke="#d69a63" stroke-width="2"/>',
- lot:'<path d="M3 27h26" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/><path d="M8 5 3 15h10Z M8 15v6" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="M16 21h12v6H16z M19 21l2-6h5l2 6" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/>',
- storm:'<path d="M8 14a6 6 0 0 1 11-5 5 5 0 1 1 3 9H9a4 4 0 0 1-1-4Z" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="m16 19-3 6h5l-3 5" fill="none" stroke="#d69a63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-};
-const svg=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${IC[k]}</svg>`;
-const SVC=[
- {k:'removal',n:'Tree Removal',s:'Safe takedown of hazardous, dead, or crowding trees — big or small.',l:'Leaning firs over the roof, dead pines, trees crowding a foundation. We take them down in controlled sections so nothing lands where it shouldn’t.',b:['Sectional removal for tight spots near homes and outbuildings','Dead, diseased, and beetle-killed trees','Brush hauled off or chipped on site','Firewood rounds left on request']},
- {k:'trim',n:'Tree Trimming',s:'Shaping, thinning, and clearance to keep your trees healthy and safe.',l:'Good pruning keeps a tree healthy and keeps limbs off your roof, driveway, and view of the river.',b:['Crown thinning and deadwood removal','Roof, driveway, and structure clearance','Limbing up for defensible space','View pruning']},
- {k:'stump',n:'Stump Grinding',s:'Grind stumps below grade so you can reclaim your yard.',l:'We grind stumps below grade so you can replant, lay sod, or build right over the spot.',b:['Grinding below ground level','Surface roots ground out','Chips left as mulch or hauled away','Single stumps or whole yards']},
- {k:'lot',n:'Lot Clearing',s:'Clear brush and trees to prep building sites, pastures, and firebreaks.',l:'Prepping a building site, opening up a pasture, or cutting a firebreak before fire season.',b:['Selective clearing or full clear','Brush and understory removal','Fire-season fuel reduction','Pairs with stump grinding for a clean site']},
- {k:'storm',n:'Storm & Emergency',s:'Downed and hazard trees handled fast. No power-line work.',l:'When wind or ice drops a tree on your house, fence, or driveway, we get out fast to make it safe and clean it up.',b:['Fast response to downed and hanging trees','Trees on roofs, fences, and vehicles','Hazard assessment after storms','Photos for your insurance claim'],f:'We do not work on or near energized power lines. If a tree is touching a line, call your utility first.'}
-];
-document.getElementById('homeSvc').innerHTML=SVC.map(s=>`<a class="card" href="#services"><div class="ic">${svg(s.k)}</div><h3>${s.n}</h3><p>${s.s}</p></a>`).join('')+
- `<div class="card dark"><h3>Not sure what you need?</h3><p>Send a photo and we'll tell you straight.</p><a class="btn" href="#contact" style="align-self:flex-start;min-height:44px;padding:10px 18px;font-size:14px">Get a Quote</a></div>`;
-document.getElementById('svcList').innerHTML=SVC.map(s=>`<div class="svc" id="svc-${s.k}"><div><div class="ic">${svg(s.k)}</div><h2>${s.n}</h2><p class="lead">${s.l}</p></div><div><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul>${s.f?`<p class="fine">${s.f}</p>`:''}</div></div>`).join('');
-const REV=[
- ['Took down two huge firs leaning over our house. Careful, fast, and cleaned up every branch. Fair price too.','Dana M., Hood River'],
- ['Ground out a monster stump the previous guys wouldn’t touch. Showed up when he said he would.','Rob T., White Salmon'],
- ['Free estimate was honest and detailed. Local guy who clearly knows what he’s doing. Highly recommend.','Kelly S., The Dalles']];
-document.getElementById('reviews').innerHTML=REV.map(r=>`<div class="quote"><div class="stars">★★★★★</div><p>"${r[0]}"</p><cite>— ${r[1]}</cite></div>`).join('');
-
-// routing
-const pages=['home','services','contact'];
-const links=document.getElementById('links'),burger=document.getElementById('burger');
-function route(){
-  const h=location.hash.slice(1);
-  const p=pages.includes(h)?h:'home';
-  pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));
-  document.querySelectorAll('.links a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
-  document.getElementById('cta').style.display=p==='contact'?'none':'';
-  document.title=(p==='home'?'':p[0].toUpperCase()+p.slice(1)+' · ')+'Stretch Tree Service';
-  links.classList.remove('open');burger.setAttribute('aria-expanded','false');
-  window.scrollTo(0,0);
-}
-addEventListener('hashchange',route);route();
-burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
-
-// quote form
-const form=document.getElementById('quote');
-const rules={'q-name':v=>v.trim()?'':'Please enter your name.','q-phone':v=>v.replace(/\D/g,'').length>=10?'':'Enter a 10-digit phone number.','q-email':v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'That email doesn’t look right.','q-town':v=>v?'':'Pick your town.','q-msg':v=>v.trim().length>=5?'':'Tell us a little about the job.'};
-function check(id){const el=document.getElementById(id),m=rules[id](el.value);el.classList.toggle('bad',!!m);el.parentElement.querySelector('.err').textContent=m;return !m}
-Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
-try{const d=JSON.parse(localStorage.getItem('stretch-quote')||'{}');['q-name','q-phone','q-email','q-town','q-msg'].forEach(id=>{if(d[id])document.getElementById(id).value=d[id]})}catch(e){}
-form.addEventListener('input',()=>{try{const d={};['q-name','q-phone','q-email','q-town','q-msg'].forEach(id=>d[id]=document.getElementById(id).value);localStorage.setItem('stretch-quote',JSON.stringify(d))}catch(e){}});
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const ok=Object.keys(rules).map(check).every(Boolean);
-  const ph=document.getElementById('q-photo'),pe=ph.parentElement.querySelector('.err');
-  const big=ph.files[0]&&ph.files[0].size>8e6;pe.textContent=big?'That photo is over 8 MB — try a smaller one or text it to us.':'';
-  if(!ok||big){(form.querySelector('.bad')||ph).focus();return}
-  const btn=document.getElementById('q-send');btn.disabled=true;btn.textContent='Sending…';
-  try{
-    const r=await fetch('/',{method:'POST',body:new FormData(form)});
-    if(!r.ok)throw new Error(r.status);
-  }catch(err){
-    btn.disabled=false;btn.textContent='Send Quote Request';
-    form.querySelector('.formnote').innerHTML='<b style="color:#b3412b">Something went wrong sending that.</b> Please call or text (541) 399-4222.';
-    return;
-  }
-  const name=document.getElementById('q-name').value.trim().split(' ')[0];
-  try{localStorage.removeItem('stretch-quote')}catch(e){}
-  const w=document.getElementById('formWrap');
-  w.innerHTML='<form><div class="done"><div class="big">✓</div><h2>Thanks, <span id="nm"></span></h2><p class="sub" style="margin:12px auto 0;max-width:420px">Your request is in. We’ll call you back soon — usually the same day. Need us sooner? Call (541) 399-4222.</p></div></form>';
-  document.getElementById('nm').textContent=name;
-  w.scrollIntoView({block:'start'});
-});
-}
-</script>
+<script src="site.js"></script>
 </body>
 </html>
