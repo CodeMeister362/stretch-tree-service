@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stretch Tree Service</title>
+<meta name="claude:search" content="A three-page website for a Columbia Gorge tree service: home, services and contact pages with a free-quote request form. Rugged Pacific Northwest look with deep forest green, warm wood orange and bone backgrounds, tall condensed uppercase headings and an illustrated fir-forest hero. Like a local contractor or arborist small-business site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rugged, plain-spoken Gorge contractor — confident, no fluff
+   IDEA: a timber-yard sign: heavy condensed letters on dark green boards
+   PICTURE: layered fir ridges over the Columbia at dusk, one big fir up front
+   COLOUR and TYPE: forest #1a2a20 / bone #f4efe3 / wood #b96b34 · Oswald + Work Sans (design 1a)
+   LAYOUT: sticky dark nav, full-bleed hero, trust strip, card grids, dark CTA band, footer */
+:root{color-scheme:light;--forest:#1a2a20;--pine:#24382a;--deep:#12201a;--bone:#f4efe3;--sand:#efe9db;--wood:#b96b34;--wood-lt:#d69a63;--ink:#24261f;--mute:#5c6055;--line:#e2dccc;--star:#e8a23d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.6 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.o{font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,80px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;font:600 16px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:2px solid var(--wood);background:var(--wood);color:#1c1a14;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--wood-lt);border-color:var(--wood-lt)}
+.btn.ghost{background:transparent;color:var(--bone);border-color:rgba(245,241,232,.4)}
+.btn.ghost:hover{border-color:var(--bone)}
+:focus-visible{outline:3px solid var(--wood-lt);outline-offset:3px}
+.kick{font:500 13px/1 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--wood)}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--forest);color:var(--bone)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px max(3vw,18px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{width:42px;height:42px;border:2px solid var(--wood);display:grid;place-items:center;color:var(--wood);font:700 22px 'Oswald',sans-serif}
+.logo span{font-family:'Oswald',sans-serif;text-transform:uppercase;line-height:1}
+.logo span i{display:block;font-style:normal;font-size:19px;font-weight:700;letter-spacing:.04em}
+.logo span small{display:block;font-size:11.5px;letter-spacing:.34em;color:#b0b3a3;margin-top:3px}
+.links{display:flex;gap:30px;font:500 15px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.links a{text-decoration:none;color:#e7e3d6;padding:10px 0}
+.links a.on,.links a:hover{color:var(--wood)}
+.callbox{display:flex;align-items:center;gap:18px}
+.call{text-align:right;line-height:1.15;text-decoration:none}
+.call small{display:block;font-size:11px;color:#9ba08e;text-transform:uppercase;letter-spacing:.1em}
+.call span{font:400 18px 'Oswald',sans-serif;white-space:nowrap}
+.burger{display:none;background:none;border:2px solid rgba(245,241,232,.3);color:var(--bone);width:48px;height:48px;font-size:22px;cursor:pointer}
+@media(max-width:1000px){.call{display:none}}
+@media(max-width:820px){
+  .burger{display:block}.callbox .btn{display:none}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--forest);border-top:1px solid rgba(255,255,255,.08);padding:8px max(3vw,18px) 18px}
+  .links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .links .mcall{display:block!important;color:var(--wood-lt)}
+}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#home"><b>S</b><span><i>Stretch</i><small>Tree Service</small></span></a>
+    <nav class="links" id="links">
+      <a href="#home" data-p="home">Home</a>
+      <a href="#services" data-p="services">Services</a>
+      <a href="#contact" data-p="contact">Contact</a>
+      <a href="tel:+15413994222" class="mcall" style="display:none">Call (541) 399-4222</a>
+    </nav>
+    <div class="callbox">
+      <a class="call" href="tel:+15413994222"><small>Call today</small><span>(541) 399-4222</span></a>
+      <a class="btn" href="#contact">Request a Quote</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+<style>
+.hero{position:relative;min-height:clamp(480px,62vh,620px);display:flex;align-items:center;background:#1d2e23;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,30,22,.94) 0%,rgba(18,30,22,.6) 50%,rgba(18,30,22,.05) 100%)}
+.hero .in{position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto;padding:60px max(5vw,18px);color:var(--bone)}
+.hero .tag{display:inline-block;font:500 13px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--wood-lt);border-left:3px solid var(--wood);padding-left:12px;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,7vw,76px);line-height:.98;margin-bottom:20px;max-width:620px}
+.hero p{font-size:18px;color:#d9d5c7;max-width:500px;margin:0 0 32px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--forest);color:var(--bone)}
+.trust div{padding:26px 30px;border-right:1px solid rgba(255,255,255,.08)}
+.trust div:last-child{border:0}
+.trust b{display:block;font:400 26px 'Oswald',sans-serif;color:var(--wood-lt)}
+.trust span{font-size:13px;color:#a7ab99}
+@media(max-width:760px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.08)}}
+.head{text-align:center;margin-bottom:42px}
+.head h2{font-size:clamp(34px,4.5vw,44px);margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);padding:30px;text-decoration:none;display:block;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,42,32,.12)}
+.card .ic{width:50px;height:50px;background:var(--pine);display:grid;place-items:center;margin-bottom:18px}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-size:22px;font-weight:500}
+.card p{font-size:14.5px;color:var(--mute);margin:8px 0 0}
+.card.dark{background:var(--pine);border-color:var(--pine);display:flex;flex-direction:column;justify-content:center;color:var(--bone)}
+.card.dark p{color:#c8ccbb;margin-bottom:16px}
+.rev{background:var(--sand)}
+.score{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin-bottom:12px}
+.stars{color:var(--star);letter-spacing:2px}
+.score .stars{font-size:30px}
+.score b{font:400 24px 'Oswald',sans-serif}
+.note{text-align:center;font-size:13px;color:#7b7f70;margin:0 0 30px}
+.quote{background:#fff;padding:26px;border-top:3px solid var(--wood)}
+.quote p{font-size:15px;color:#3f433a;margin:10px 0 16px}
+.quote cite{font-style:normal;font-size:13px;font-weight:600}
+.cta{background:var(--forest);color:var(--bone)}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px}
+.cta h2{font-size:clamp(32px,4vw,42px);margin-bottom:8px}
+.cta p{color:#c0c4b3;margin:0}
+</style>
+  <div class="hero">
+    <svg viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e4536"/><stop offset=".55" stop-color="#5d6b52"/><stop offset="1" stop-color="#c98f5a"/></linearGradient>
+        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4945f" stop-opacity=".55"/><stop offset="1" stop-color="#2c4234"/></linearGradient>
+        <symbol id="fir" viewBox="0 0 100 220"><path d="M50 0 L64 40 L57 40 L74 80 L64 80 L84 125 L71 125 L96 175 L4 175 L29 125 L16 125 L36 80 L26 80 L43 40 L36 40 Z"/><rect x="45" y="170" width="10" height="50"/></symbol>
+      </defs>
+      <rect width="1400" height="620" fill="url(#sky)"/>
+      <circle cx="1080" cy="380" r="70" fill="#e8b57c" opacity=".55"/>
+      <path d="M0 330 L160 250 L300 300 L470 210 L640 290 L820 220 L980 280 L1150 200 L1400 270 L1400 620 L0 620Z" fill="#4c5a48"/>
+      <path d="M0 390 L200 330 L380 370 L560 310 L760 360 L940 320 L1120 360 L1400 320 L1400 620 L0 620Z" fill="#3a4a3c"/>
+      <rect y="410" width="1400" height="60" fill="url(#river)"/>
+      <path d="M0 450 L1400 440 L1400 620 L0 620Z" fill="#2a3d30"/>
+      <g fill="#223528">
+        <use href="#fir" x="560" y="330" width="40" height="88"/><use href="#fir" x="610" y="345" width="32" height="70"/><use href="#fir" x="690" y="325" width="44" height="96"/><use href="#fir" x="760" y="340" width="34" height="74"/><use href="#fir" x="830" y="330" width="40" height="88"/><use href="#fir" x="1200" y="335" width="38" height="84"/><use href="#fir" x="1260" y="345" width="30" height="66"/><use href="#fir" x="1330" y="330" width="40" height="88"/>
+      </g>
+      <g fill="#1a2a20">
+        <use href="#fir" x="640" y="380" width="70" height="154"/><use href="#fir" x="730" y="400" width="56" height="124"/><use href="#fir" x="1290" y="380" width="76" height="168"/><use href="#fir" x="1150" y="410" width="54" height="118"/>
+      </g>
+      <g fill="#142119"><use href="#fir" x="880" y="40" width="270" height="594"/></g>
+      <path d="M1015 40 L1015 520" stroke="#b96b34" stroke-width="2" opacity=".25"/>
+      <path d="M0 560 Q700 520 1400 570 L1400 620 L0 620Z" fill="#12201a"/>
+    </svg>
+    <div class="in">
+      <div class="tag">Serving the Columbia Gorge</div>
+      <h1>Big trees,<br>handled right.</h1>
+      <p>Licensed and insured tree removal, trimming, and stump grinding across Hood River and the Gorge. Free estimates, every time.</p>
+      <div class="row"><a class="btn" href="#contact">Request a Free Quote</a><a class="btn ghost" href="tel:+15413994222">Call (541) 399-4222</a></div>
+    </div>
+  </div>
+  <div class="trust">
+    <div><b>Licensed</b><span>&amp; insured in OR &amp; WA</span></div>
+    <div><b>Free</b><span>estimates, always</span></div>
+    <div><b>Local</b><span>owner-operated</span></div>
+    <div><b>3 Years</b><span>in the Gorge</span></div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="head"><div class="kick">What we do</div><h2>Services</h2></div>
+    <div class="grid3" id="homeSvc"></div>
+  </div></div>
+  <div class="band rev"><div class="wrap">
+    <div class="score"><span class="stars">★★★★★</span><b>4.9 on Google</b><span style="font-size:14px;color:#6b7062">· 27 reviews</span></div>
+    <p class="note">Sample reviews and rating — swap in real Google reviews before launch.</p>
+    <div class="grid3" id="reviews"></div>
+  </div></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="page" id="p-services">
+<style>
+.phero{background:var(--forest);color:var(--bone);border-bottom:4px solid var(--wood)}
+.phero h1{font-size:clamp(42px,6vw,64px);margin:14px 0 14px}
+.phero p{color:#c8ccbb;max-width:620px;margin:0;font-size:18px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);padding:44px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc:last-child{border:0}
+.svc .ic{width:64px;height:64px;background:var(--pine);display:grid;place-items:center;margin-bottom:18px}
+.svc .ic svg{width:36px;height:36px}
+.svc h2{font-size:clamp(30px,3.5vw,38px)}
+.svc .lead{font-size:17px;color:var(--mute);margin:12px 0 0}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.svc li{background:#fff;border:1px solid var(--line);padding:14px 18px 14px 46px;position:relative;font-size:15px}
+.svc li::before{content:"";position:absolute;left:18px;top:21px;width:12px;height:7px;border-left:3px solid var(--wood);border-bottom:3px solid var(--wood);transform:rotate(-45deg)}
+.svc .fine{font-size:13.5px;color:#7b7f70;margin:12px 0 0}
+@media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--pine);color:var(--bone);padding:28px}
+.step b{display:block;font:700 44px 'Oswald',sans-serif;color:var(--wood);line-height:1;margin-bottom:12px}
+.step h3{font-size:20px;font-weight:500}
+.step p{color:#c8ccbb;font-size:14.5px;margin:8px 0 0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.faq details{background:#fff;border:1px solid var(--line);margin-bottom:10px}
+.faq summary{cursor:pointer;padding:18px 22px;font:500 18px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--wood);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 22px 20px;color:var(--mute)}
+</style>
+  <div class="band phero"><div class="wrap">
+    <div class="kick" style="color:var(--wood-lt)">Services</div>
+    <h1>Tree work for Gorge properties</h1>
+    <p>From one leaning fir over the house to clearing a whole lot. Every job starts with a free, on-site estimate and a straight answer.</p>
+  </div></div>
+  <div class="band" style="padding-top:20px"><div class="wrap" id="svcList"></div></div>
+  <div class="band rev"><div class="wrap">
+    <div class="head"><div class="kick">How it works</div><h2>Simple from start to cleanup</h2></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Reach out</h3><p>Call, or send the quote form with a photo of the tree.</p></div>
+      <div class="step"><b>2</b><h3>Free estimate</h3><p>We walk the job, talk options, and give you a firm price.</p></div>
+      <div class="step"><b>3</b><h3>The work</h3><p>Scheduled at a time that suits you, with your property protected.</p></div>
+      <div class="step"><b>4</b><h3>Full cleanup</h3><p>Brush hauled, wood cut to length if you want it, yard raked.</p></div>
+    </div>
+  </div></div>
+  <div class="band faq"><div class="wrap" style="max-width:860px">
+    <div class="head"><div class="kick">Questions</div><h2>Good to know</h2></div>
+    <details><summary>Are estimates really free?</summary><p>Yes. We come out, look at the job, and give you a written price. No charge and no pressure.</p></details>
+    <details><summary>Are you licensed and insured?</summary><p>Yes — fully licensed and insured, Oregon CCB #263245 and Washington L&amp;I #STRETTS745L6. Proof of insurance is available on request before any work starts.</p></details>
+    <details><summary>Do you work near power lines?</summary><p>No. Trees touching or near energized lines need a utility-qualified crew. Call your utility first; once the line is clear, we can handle the rest.</p></details>
+    <details><summary>What happens to the wood?</summary><p>Your call. We can haul everything away, leave rounds cut to firewood length, or leave chips for mulch.</p></details>
+    <details><summary>Where do you work?</summary><p>Hood River, White Salmon, The Dalles, Underwood, Trout Lake, Odell, Parkdale, Bingen, Lyle, Mosier, Carson, Stevenson, and Cascade Locks — both sides of the Columbia Gorge. Further out? Ask.</p></details>
+  </div></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="p-contact">
+<style>
+.ctgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:860px){.ctgrid{grid-template-columns:minmax(0,1fr)}}
+form{background:#fff;border:1px solid var(--line);border-top:4px solid var(--wood);padding:clamp(22px,3vw,36px)}
+form h2{font-size:30px;margin-bottom:6px}
+form .sub{color:var(--mute);margin:0 0 24px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+label{font-weight:600;font-size:14px}
+label em{color:var(--wood);font-style:normal}
+input,select,textarea{font:16px 'Work Sans',sans-serif;padding:12px 14px;min-height:48px;border:1.5px solid #cfc8b6;background:#fbf9f4;color:var(--ink);border-radius:0;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wood);background:#fff}
+.bad{border-color:#b3412b!important}
+.err{color:#b3412b;font-size:13px;min-height:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid #cfc8b6;padding:10px 14px;min-height:44px;cursor:pointer;background:#fbf9f4}
+.checks input{width:18px;height:18px;min-height:0;accent-color:var(--wood)}
+.checks label:has(input:checked){border-color:var(--wood);background:#f7ece2}
+.formnote{font-size:13px;color:#7b7f70;margin:14px 0 0}
+.done{text-align:center;padding:40px 10px}
+.done .big{width:72px;height:72px;margin:0 auto 18px;background:var(--pine);display:grid;place-items:center;color:var(--wood-lt);font-size:36px}
+.side{display:grid;gap:18px}
+.box{background:var(--forest);color:var(--bone);padding:28px}
+.box h3{font-size:20px;font-weight:500;color:var(--wood-lt);margin-bottom:10px}
+.box p{margin:0;color:#c8ccbb}
+.box a.ph{font:400 30px 'Oswald',sans-serif;color:var(--bone);text-decoration:none;white-space:nowrap}
+.area{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.area li{border:1px solid rgba(245,241,232,.25);padding:6px 12px;font-size:14px}
+</style>
+  <div class="band phero"><div class="wrap">
+    <div class="kick" style="color:var(--wood-lt)">Contact</div>
+    <h1>Get your free estimate</h1>
+    <p>Tell us about the job. We'll get back to you fast — usually the same day.</p>
+  </div></div>
+  <div class="band"><div class="wrap ctgrid">
+    <div id="formWrap">
+      <form id="quote" name="quote" method="POST" action="/" data-netlify="true" netlify-honeypot="company" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="form-name" value="quote">
+        <p hidden><label>Leave this empty <input name="company"></label></p>
+        <h2>Request a quote</h2>
+        <p class="sub">Fields marked <em style="color:var(--wood);font-style:normal">*</em> are required.</p>
+        <div class="f2">
+          <div class="fld"><label for="q-name">Name <em>*</em></label><input id="q-name" name="name" autocomplete="name" required><span class="err"></span></div>
+          <div class="fld"><label for="q-phone">Phone <em>*</em></label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required><span class="err"></span></div>
+        </div>
+        <div class="f2">
+          <div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"><span class="err"></span></div>
+          <div class="fld"><label for="q-town">Town <em>*</em></label>
+            <select id="q-town" name="town" required><option value="">Choose…</option><option>Hood River</option><option>White Salmon</option><option>The Dalles</option><option>Underwood</option><option>Trout Lake</option><option>Odell</option><option>Parkdale</option><option>Bingen</option><option>Lyle</option><option>Mosier</option><option>Carson</option><option>Stevenson</option><option>Cascade Locks</option><option>Other</option></select><span class="err"></span></div>
+        </div>
+        <div class="fld"><label>What do you need?</label><div class="checks" id="q-svc"><label><input type="checkbox" name="services" value="Tree Removal">Tree Removal</label><label><input type="checkbox" name="services" value="Hazard Tree Removal">Hazard Tree Removal</label><label><input type="checkbox" name="services" value="Tree Trimming">Tree Trimming</label><label><input type="checkbox" name="services" value="Stump Grinding">Stump Grinding</label><label><input type="checkbox" name="services" value="Lot Clearing">Lot Clearing</label><label><input type="checkbox" name="services" value="Storm &amp; Emergency">Storm &amp; Emergency</label></div></div>
+        <div class="fld"><label for="q-msg">About the job <em>*</em></label><textarea id="q-msg" name="message" placeholder="Size and type of tree, how close to the house, access for equipment…" required></textarea><span class="err"></span></div>
+        <div class="fld"><label for="q-photo">Photo (optional, under 8 MB)</label><input id="q-photo" name="photo" type="file" accept="image/*" style="padding:10px"><span class="err"></span></div>
+        <button class="btn" id="q-send" type="submit" style="width:100%">Send Quote Request</button>
+        <p class="formnote">Prefer to talk? Call (541) 399-4222.</p>
+      </form>
+    </div>
+    <aside class="side">
+      <div class="box"><h3>Call or text</h3><a class="ph" href="tel:+15413994222">(541) 399-4222</a><p style="margin-top:8px">Send a photo by text for the fastest answer.</p><p style="margin-top:14px;font-size:14px">Licensed &amp; insured<br>OR CCB #263245<br>WA&nbsp;L&amp;I #STRETTS745L6</p></div>
+      <div class="box"><h3>Hours</h3><p>Mon–Fri · 7am – 6pm<br>Sat · by appointment<br>Storm damage · call anytime</p></div>
+      <div class="box"><h3>Service area</h3><ul class="area"><li>Hood River</li><li>White Salmon</li><li>The Dalles</li><li>Underwood</li><li>Trout Lake</li><li>Odell</li><li>Parkdale</li><li>Bingen</li><li>Lyle</li><li>Mosier</li><li>Carson</li><li>Stevenson</li><li>Cascade Locks</li></ul></div>
+    </aside>
+  </div></div>
+</section>
+</main>
+
+<section class="band cta" id="cta"><div class="wrap">
+  <div><h2>Get your free estimate</h2><p>Tell us about the job. We'll get back to you fast.</p></div>
+  <div class="row"><a class="btn" href="#contact">Request a Quote</a><a class="btn ghost" href="tel:+15413994222">(541) 399-4222</a></div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#7d8271;font-size:13px;padding:24px max(5vw,18px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<footer><div class="wrap"><span>© 2026 Stretch Tree Service · Licensed &amp; Insured · OR CCB #263245 · WA&nbsp;L&amp;I #STRETTS745L6</span><span>Hood River · White Salmon · The Dalles · Columbia Gorge</span></div></footer>
+
+<script>
+{
+const IC={
+ removal:'<path d="M16 3 6 17h5l-3 6h16l-3-6h5Z" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="M16 23v6M4 29h24" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/>',
+ trim:'<circle cx="9" cy="23" r="4" fill="none" stroke="#d69a63" stroke-width="2"/><circle cx="23" cy="23" r="4" fill="none" stroke="#d69a63" stroke-width="2"/><path d="M11.5 20 24 4M20.5 20 8 4" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/>',
+ stump:'<ellipse cx="16" cy="12" rx="11" ry="5" fill="none" stroke="#d69a63" stroke-width="2"/><ellipse cx="16" cy="12" rx="5" ry="2" fill="none" stroke="#d69a63" stroke-width="1.5"/><path d="M5 12v10c0 3 5 5 11 5s11-2 11-5V12" fill="none" stroke="#d69a63" stroke-width="2"/>',
+ lot:'<path d="M3 27h26" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/><path d="M8 5 3 15h10Z M8 15v6" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="M16 21h12v6H16z M19 21l2-6h5l2 6" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/>',
+ storm:'<path d="M8 14a6 6 0 0 1 11-5 5 5 0 1 1 3 9H9a4 4 0 0 1-1-4Z" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="m16 19-3 6h5l-3 5" fill="none" stroke="#d69a63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const svg=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${IC[k]}</svg>`;
+const SVC=[
+ {k:'removal',n:'Tree Removal',s:'Safe takedown of hazardous, dead, or crowding trees — big or small.',l:'Leaning firs over the roof, dead pines, trees crowding a foundation. We take them down in controlled sections so nothing lands where it shouldn’t.',b:['Sectional removal for tight spots near homes and outbuildings','Dead, diseased, and beetle-killed trees','Brush hauled off or chipped on site','Firewood rounds left on request']},
+ {k:'trim',n:'Tree Trimming',s:'Shaping, thinning, and clearance to keep your trees healthy and safe.',l:'Good pruning keeps a tree healthy and keeps limbs off your roof, driveway, and view of the river.',b:['Crown thinning and deadwood removal','Roof, driveway, and structure clearance','Limbing up for defensible space','View pruning']},
+ {k:'stump',n:'Stump Grinding',s:'Grind stumps below grade so you can reclaim your yard.',l:'We grind stumps below grade so you can replant, lay sod, or build right over the spot.',b:['Grinding below ground level','Surface roots ground out','Chips left as mulch or hauled away','Single stumps or whole yards']},
+ {k:'lot',n:'Lot Clearing',s:'Clear brush and trees to prep building sites, pastures, and firebreaks.',l:'Prepping a building site, opening up a pasture, or cutting a firebreak before fire season.',b:['Selective clearing or full clear','Brush and understory removal','Fire-season fuel reduction','Pairs with stump grinding for a clean site']},
+ {k:'storm',n:'Storm & Emergency',s:'Downed and hazard trees handled fast. No power-line work.',l:'When wind or ice drops a tree on your house, fence, or driveway, we get out fast to make it safe and clean it up.',b:['Fast response to downed and hanging trees','Trees on roofs, fences, and vehicles','Hazard assessment after storms','Photos for your insurance claim'],f:'We do not work on or near energized power lines. If a tree is touching a line, call your utility first.'}
+];
+document.getElementById('homeSvc').innerHTML=SVC.map(s=>`<a class="card" href="#services"><div class="ic">${svg(s.k)}</div><h3>${s.n}</h3><p>${s.s}</p></a>`).join('')+
+ `<div class="card dark"><h3>Not sure what you need?</h3><p>Send a photo and we'll tell you straight.</p><a class="btn" href="#contact" style="align-self:flex-start;min-height:44px;padding:10px 18px;font-size:14px">Get a Quote</a></div>`;
+document.getElementById('svcList').innerHTML=SVC.map(s=>`<div class="svc" id="svc-${s.k}"><div><div class="ic">${svg(s.k)}</div><h2>${s.n}</h2><p class="lead">${s.l}</p></div><div><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul>${s.f?`<p class="fine">${s.f}</p>`:''}</div></div>`).join('');
+const REV=[
+ ['Took down two huge firs leaning over our house. Careful, fast, and cleaned up every branch. Fair price too.','Dana M., Hood River'],
+ ['Ground out a monster stump the previous guys wouldn’t touch. Showed up when he said he would.','Rob T., White Salmon'],
+ ['Free estimate was honest and detailed. Local guy who clearly knows what he’s doing. Highly recommend.','Kelly S., The Dalles']];
+document.getElementById('reviews').innerHTML=REV.map(r=>`<div class="quote"><div class="stars">★★★★★</div><p>"${r[0]}"</p><cite>— ${r[1]}</cite></div>`).join('');
+
+// routing
+const pages=['home','services','contact'];
+const links=document.getElementById('links'),burger=document.getElementById('burger');
+function route(){
+  const h=location.hash.slice(1);
+  const p=pages.includes(h)?h:'home';
+  pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));
+  document.querySelectorAll('.links a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  document.getElementById('cta').style.display=p==='contact'?'none':'';
+  document.title=(p==='home'?'':p[0].toUpperCase()+p.slice(1)+' · ')+'Stretch Tree Service';
+  links.classList.remove('open');burger.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+
+// quote form
+const form=document.getElementById('quote');
+const rules={'q-name':v=>v.trim()?'':'Please enter your name.','q-phone':v=>v.replace(/\D/g,'').length>=10?'':'Enter a 10-digit phone number.','q-email':v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'That email doesn’t look right.','q-town':v=>v?'':'Pick your town.','q-msg':v=>v.trim().length>=5?'':'Tell us a little about the job.'};
+function check(id){const el=document.getElementById(id),m=rules[id](el.value);el.classList.toggle('bad',!!m);el.parentElement.querySelector('.err').textContent=m;return !m}
+Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
+try{const d=JSON.parse(localStorage.getItem('stretch-quote')||'{}');['q-name','q-phone','q-email','q-town','q-msg'].forEach(id=>{if(d[id])document.getElementById(id).value=d[id]})}catch(e){}
+form.addEventListener('input',()=>{try{const d={};['q-name','q-phone','q-email','q-town','q-msg'].forEach(id=>d[id]=document.getElementById(id).value);localStorage.setItem('stretch-quote',JSON.stringify(d))}catch(e){}});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const ok=Object.keys(rules).map(check).every(Boolean);
+  const ph=document.getElementById('q-photo'),pe=ph.parentElement.querySelector('.err');
+  const big=ph.files[0]&&ph.files[0].size>8e6;pe.textContent=big?'That photo is over 8 MB — try a smaller one or text it to us.':'';
+  if(!ok||big){(form.querySelector('.bad')||ph).focus();return}
+  const btn=document.getElementById('q-send');btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const r=await fetch('/',{method:'POST',body:new FormData(form)});
+    if(!r.ok)throw new Error(r.status);
+  }catch(err){
+    btn.disabled=false;btn.textContent='Send Quote Request';
+    form.querySelector('.formnote').innerHTML='<b style="color:#b3412b">Something went wrong sending that.</b> Please call or text (541) 399-4222.';
+    return;
+  }
+  const name=document.getElementById('q-name').value.trim().split(' ')[0];
+  try{localStorage.removeItem('stretch-quote')}catch(e){}
+  const w=document.getElementById('formWrap');
+  w.innerHTML='<form><div class="done"><div class="big">✓</div><h2>Thanks, <span id="nm"></span></h2><p class="sub" style="margin:12px auto 0;max-width:420px">Your request is in. We’ll call you back soon — usually the same day. Need us sooner? Call (541) 399-4222.</p></div></form>';
+  document.getElementById('nm').textContent=name;
+  w.scrollIntoView({block:'start'});
+});
+}
+</script>
+</body>
+</html>
