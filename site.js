@@ -20,6 +20,7 @@ document.getElementById('svcList').innerHTML=SVC.map(s=>`<div class="svc" id="sv
 
 // routing
 const pages=['home','services','contact'];
+const HOME_TITLE=document.title;
 const links=document.getElementById('links'),burger=document.getElementById('burger');
 function route(){
   const h=location.hash.slice(1);
@@ -27,7 +28,7 @@ function route(){
   pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));
   document.querySelectorAll('.links a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
   document.getElementById('cta').style.display=p==='contact'?'none':'';
-  document.title=(p==='home'?'':p[0].toUpperCase()+p.slice(1)+' · ')+'Stretch Tree Service';
+  document.title=p==='home'?HOME_TITLE:p[0].toUpperCase()+p.slice(1)+' · Stretch Tree Service';
   links.classList.remove('open');burger.setAttribute('aria-expanded','false');
   window.scrollTo(0,0);
 }
