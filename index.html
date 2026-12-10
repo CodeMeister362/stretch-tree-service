@@ -110,6 +110,16 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,42,32,.12
 .card.dark{background:var(--pine);border-color:var(--pine);display:flex;flex-direction:column;justify-content:center;color:var(--bone)}
 .card.dark p{color:#c8ccbb;margin-bottom:16px}
 .rev{background:var(--sand)}
+.revs{columns:3 300px;column-gap:20px}
+.quote{break-inside:avoid;background:#fff;padding:26px;border-top:3px solid var(--wood);margin:0 0 20px}
+.quote .stars{color:var(--star);letter-spacing:2px;font-size:17px}
+.quote p{font-size:15.5px;color:#3f433a;margin:10px 0 16px}
+.quote footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;background:none;padding:0;color:var(--ink)}
+.quote cite{font-style:normal;font-weight:600}
+.quote footer span{color:#7b7f70}
+.revlink{text-align:center;margin-top:12px}
+.btn.dark{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.dark:hover{background:var(--ink);color:var(--bone)}
 .owner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
 .owner img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:60% 30%;border:6px solid #fff;box-shadow:0 20px 40px rgba(26,42,32,.18)}
 .owner h2{font-size:clamp(32px,4vw,44px);margin:10px 0 16px}
@@ -153,6 +163,18 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,42,32,.12
     </div>
   </div></div>
   <div class="band"><div class="wrap">
+    <div class="head"><div class="kick">Reviews</div><h2>What customers say</h2></div>
+    <div class="revs">
+      <blockquote class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I used Stretch tree service earlier this year when a storm brought large tree limbs down on my car and around my house. Nick, the owner, was professional in responding and in removing the limbs from my car and property. We also decided to take the tree down, as it was dying, to ensure this did not happen again. He did all of this in the same day for a very fair price. I will be recommending to all of my friends that need tree removal.”</p><footer><cite>Zachary W.</cite><span>Storm cleanup &amp; removal</span></footer></blockquote>
+      <blockquote class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Just had Nick cut down 4 trees for us. He &amp; his crew are very efficient, safe &amp; professional! They left the area very clean too! His prices are very reasonable! I highly recommend him! Thank you Nick!”</p><footer><cite>Susan H.</cite><span>Tree removal</span></footer></blockquote>
+      <blockquote class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Nick is very professional and diligent. He fell a few trees for me that were potentially going to fall on my house. He limbed them, then topped them in several pieces. He cleaned up after himself and left me with a great appreciation of his trade.”</p><footer><cite>Sharon C.</cite><span>Hazard tree removal</span></footer></blockquote>
+      <blockquote class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Nick is an energetic and talented arborist. He took out a large difficult Walnut tree that was sick and needed to go. He did a professional job from the bid through to the completion of the work. I recommend him for your tree felling requirements and his prices are competitive.”</p><footer><cite>Lester A.</cite><span>Tree removal</span></footer></blockquote>
+      <blockquote class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Nick and the team were always on time, tackled some really big trees and kept in great communication. will hire them again”</p><footer><cite>Dennis C.</cite><span>Trimming &amp; removal</span></footer></blockquote>
+      <blockquote class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“On time, clean work site, cost indicative of a safe and professional team.”</p><footer><cite>Kathryn T.</cite><span>Trimming &amp; removal</span></footer></blockquote>
+    </div>
+    <div class="revlink"><a class="btn dark" href="https://www.google.com/search?q=Stretch+Tree+Service+Hood+River+reviews" rel="noopener">See all reviews on Google</a></div>
+  </div></div>
+  <div class="band rev"><div class="wrap">
     <div class="head"><div class="kick">Recent work</div><h2>Out in the Gorge</h2></div>
     <div class="grid3">
       <figure class="shot"><img src="img/removal.webp" alt="Large log section lifted by crane over a backyard" width="900" height="1060" loading="lazy"><figcaption>Crane-assisted removal</figcaption></figure>
