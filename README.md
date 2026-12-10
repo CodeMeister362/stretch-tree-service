@@ -1,6 +1,6 @@
 # Stretch Tree Service
 
-Website for Stretch Tree Service — tree removal, trimming, stump grinding, lot clearing and storm cleanup across the Columbia Gorge.
+Website for Stretch Tree Service — tree removal, trimming, stump grinding, lot clearing and storm cleanup across the Columbia River Gorge.
 
 - Static site: `index.html` + `site.js` (Home, Services and Contact via `#home`, `#services`, `#contact`)
 - Security headers (CSP etc.) in `netlify.toml`
