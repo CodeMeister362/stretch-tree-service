@@ -1,42 +1,35 @@
 {
-const IC={
- removal:'<path d="M16 3 6 17h5l-3 6h16l-3-6h5Z" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="M16 23v6M4 29h24" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/>',
- trim:'<circle cx="9" cy="23" r="4" fill="none" stroke="#d69a63" stroke-width="2"/><circle cx="23" cy="23" r="4" fill="none" stroke="#d69a63" stroke-width="2"/><path d="M11.5 20 24 4M20.5 20 8 4" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/>',
- stump:'<ellipse cx="16" cy="12" rx="11" ry="5" fill="none" stroke="#d69a63" stroke-width="2"/><ellipse cx="16" cy="12" rx="5" ry="2" fill="none" stroke="#d69a63" stroke-width="1.5"/><path d="M5 12v10c0 3 5 5 11 5s11-2 11-5V12" fill="none" stroke="#d69a63" stroke-width="2"/>',
- lot:'<path d="M3 27h26" stroke="#d69a63" stroke-width="2" stroke-linecap="round"/><path d="M8 5 3 15h10Z M8 15v6" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="M16 21h12v6H16z M19 21l2-6h5l2 6" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/>',
- storm:'<path d="M8 14a6 6 0 0 1 11-5 5 5 0 1 1 3 9H9a4 4 0 0 1-1-4Z" fill="none" stroke="#d69a63" stroke-width="2" stroke-linejoin="round"/><path d="m16 19-3 6h5l-3 5" fill="none" stroke="#d69a63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-};
-const svg=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${IC[k]}</svg>`;
-const SVC=[
- {k:'removal',img:'removal',n:'Tree Removal',s:'Safe takedown of hazardous, dead, or crowding trees — big or small.',l:'Leaning firs over the roof, dead pines, trees crowding a foundation. We take them down in controlled sections so nothing lands where it shouldn’t.',b:['Sectional removal for tight spots near homes and outbuildings','Dead, diseased, and beetle-killed trees','Brush hauled off or chipped on site','Firewood rounds left on request']},
- {k:'trim',img:'trim',n:'Tree Trimming',s:'Shaping, thinning, and clearance to keep your trees healthy and safe.',l:'Good pruning keeps a tree healthy and keeps limbs off your roof, driveway, and view of the river.',b:['Crown thinning and deadwood removal','Roof, driveway, and structure clearance','Limbing up for defensible space','View pruning']},
- {k:'stump',img:'stump',n:'Stump Grinding',s:'Grind stumps below grade so you can reclaim your yard.',l:'We grind stumps below grade so you can replant, lay sod, or build right over the spot.',b:['Grinding below ground level','Surface roots ground out','Chips left as mulch or hauled away','Single stumps or whole yards']},
- {k:'lot',img:'sectional',n:'Lot Clearing',s:'Clear brush and trees to prep building sites, pastures, and firebreaks.',l:'Prepping a building site, opening up a pasture, or cutting a firebreak before fire season.',b:['Selective clearing or full clear','Brush and understory removal','Fire-season fuel reduction','Pairs with stump grinding for a clean site']},
- {k:'storm',n:'Storm & Emergency',s:'Downed and hazard trees handled fast.',l:'When wind or ice drops a tree on your house, fence, or driveway, we get out fast to make it safe and clean it up.',b:['Fast response to downed and hanging trees','Trees on roofs, fences, and vehicles','Hazard assessment after storms','Photos for your insurance claim']}
-];
-document.getElementById('homeSvc').innerHTML=SVC.map(s=>`<a class="card" href="#services"><div class="ic">${svg(s.k)}</div><h3>${s.n}</h3><p>${s.s}</p></a>`).join('')+
- `<div class="card dark"><h3>Not sure what you need?</h3><p>Send a photo and we'll tell you straight.</p><a class="btn" href="#contact" style="align-self:flex-start;min-height:44px;padding:10px 18px;font-size:14px">Get a Quote</a></div>`;
-document.getElementById('svcList').innerHTML=SVC.map(s=>`<div class="svc" id="svc-${s.k}"><div><div class="ic">${svg(s.k)}</div><h2>${s.n}</h2><p class="lead">${s.l}</p></div><div>${s.img?`<img class="pic" src="img/${s.img}.webp" alt="${s.n} job by Stretch Tree Service" loading="lazy">`:''}<ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul>${s.f?`<p class="fine">${s.f}</p>`:''}</div></div>`).join('');
+const root=document.body.dataset.root||'/';
+// old one-page links (/#services, /#contact) -> real pages
+if(document.body.dataset.page==='home'){const h=location.hash.slice(1);if(h==='services'||h==='contact')location.replace(root+(document.body.dataset.preview?h+'/index.html':h+'/'))}
 
-// routing
-const pages=['home','services','contact'];
-const HOME_TITLE=document.title;
+// mobile menu
 const links=document.getElementById('links'),burger=document.getElementById('burger');
-function route(){
-  const h=location.hash.slice(1);
-  const p=pages.includes(h)?h:'home';
-  pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));
-  document.querySelectorAll('.links a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
-  document.getElementById('cta').style.display=p==='contact'?'none':'';
-  document.title=p==='home'?HOME_TITLE:p[0].toUpperCase()+p.slice(1)+' · Stretch Tree Service';
-  links.classList.remove('open');burger.setAttribute('aria-expanded','false');
-  window.scrollTo(0,0);
-}
-addEventListener('hashchange',route);route();
 burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+
+// review carousels: native scroll-snap + prev/next + arrow keys
+document.querySelectorAll('[data-carousel]').forEach(c=>{
+  const track=c.querySelector('.track'),prev=c.querySelector('.prev'),next=c.querySelector('.next'),dots=c.querySelector('.dots');
+  const items=[...track.children];
+  const step=()=>items.length>1?items[1].offsetLeft-items[0].offsetLeft:track.clientWidth;
+  const update=()=>{
+    const max=track.scrollWidth-track.clientWidth;
+    c.classList.toggle('static',max<4);
+    prev.disabled=track.scrollLeft<4;next.disabled=track.scrollLeft>max-4;
+    const per=Math.max(1,Math.round(track.clientWidth/step())),pages=Math.max(1,items.length-per+1),cur=Math.min(pages-1,Math.round(track.scrollLeft/step()));
+    if(dots.childElementCount!==pages)dots.innerHTML='<span></span>'.repeat(pages);
+    [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  };
+  prev.addEventListener('click',()=>track.scrollBy({left:-step()}));
+  next.addEventListener('click',()=>track.scrollBy({left:step()}));
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();track.scrollBy({left:step()})}if(e.key==='ArrowLeft'){e.preventDefault();track.scrollBy({left:-step()})}});
+  track.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+  const ro=new ResizeObserver(update);ro.observe(track);update();
+});
 
 // quote form — validation, input filtering and sanitising
 const form=document.getElementById('quote');
+if(form){
 const $=id=>document.getElementById(id);
 const loadedAt=Date.now();
 const TOWNS=[...$('q-town').options].map(o=>o.value).filter(Boolean);
@@ -111,4 +104,8 @@ form.addEventListener('submit',async e=>{
   }
   thanks(name.split(' ')[0]);
 });
+// preselect a service from ?service=slug (links from service pages)
+try{const sv=new URLSearchParams(location.search).get('service');if(sv){const cb=form.querySelector(`input[name=services][data-slug="${CSS.escape(sv)}"]`);if(cb)cb.checked=true}}catch(e){}
+}
+
 }
