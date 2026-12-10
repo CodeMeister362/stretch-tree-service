@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stretch Tree Service</title>
 <meta name="claude:search" content="A three-page website for a Columbia Gorge tree service: home, services and contact pages with a free-quote request form. Rugged Pacific Northwest look with deep forest green, warm wood orange and bone backgrounds, tall condensed uppercase headings and an illustrated fir-forest hero. Like a local contractor or arborist small-business site.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,7 +40,7 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:20;background:var(--forest);color:var(--bone)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px max(3vw,18px)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo b{width:42px;height:42px;border:2px solid var(--wood);display:grid;place-items:center;color:var(--wood);font:700 22px 'Oswald',sans-serif}
+.logo img{width:46px;height:46px;border-radius:50%;border:2px solid var(--wood);flex:none}
 .logo span{font-family:'Oswald',sans-serif;text-transform:uppercase;line-height:1}
 .logo span i{display:block;font-style:normal;font-size:19px;font-weight:700;letter-spacing:.04em}
 .logo span small{display:block;font-size:11.5px;letter-spacing:.34em;color:#b0b3a3;margin-top:3px}
@@ -60,7 +62,7 @@ a{color:inherit}
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#home"><b>S</b><span><i>Stretch</i><small>Tree Service</small></span></a>
+    <a class="logo" href="#home"><img src="img/badge.png" alt="" width="46" height="46"><span><i>Stretch</i><small>Tree Service</small></span></a>
     <nav class="links" id="links">
       <a href="#home" data-p="home">Home</a>
       <a href="#services" data-p="services">Services</a>
@@ -80,7 +82,8 @@ a{color:inherit}
 <section class="page" id="p-home">
 <style>
 .hero{position:relative;min-height:clamp(480px,62vh,620px);display:flex;align-items:center;background:#1d2e23;overflow:hidden}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%}
+@media(max-width:700px){.hero>img{object-position:72% 35%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,30,22,.94) 0%,rgba(18,30,22,.6) 50%,rgba(18,30,22,.05) 100%)}
 .hero .in{position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto;padding:60px max(5vw,18px);color:var(--bone)}
 .hero .tag{display:inline-block;font:500 13px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--wood-lt);border-left:3px solid var(--wood);padding-left:12px;margin-bottom:22px}
@@ -107,42 +110,21 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,42,32,.12
 .card.dark{background:var(--pine);border-color:var(--pine);display:flex;flex-direction:column;justify-content:center;color:var(--bone)}
 .card.dark p{color:#c8ccbb;margin-bottom:16px}
 .rev{background:var(--sand)}
-.score{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin-bottom:12px}
-.stars{color:var(--star);letter-spacing:2px}
-.score .stars{font-size:30px}
-.score b{font:400 24px 'Oswald',sans-serif}
-.note{text-align:center;font-size:13px;color:#7b7f70;margin:0 0 30px}
-.quote{background:#fff;padding:26px;border-top:3px solid var(--wood)}
-.quote p{font-size:15px;color:#3f433a;margin:10px 0 16px}
-.quote cite{font-style:normal;font-size:13px;font-weight:600}
+.owner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
+.owner img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:60% 30%;border:6px solid #fff;box-shadow:0 20px 40px rgba(26,42,32,.18)}
+.owner h2{font-size:clamp(32px,4vw,44px);margin:10px 0 16px}
+.owner p{font-size:17px;color:var(--mute);margin:0 0 16px;max-width:520px}
+@media(max-width:760px){.owner{grid-template-columns:minmax(0,1fr)}.owner img{max-height:460px}}
+.shot{margin:0;background:#fff;border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.shot figcaption{padding:14px 18px;font:500 16px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.03em}
 .cta{background:var(--forest);color:var(--bone)}
 .cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px}
 .cta h2{font-size:clamp(32px,4vw,42px);margin-bottom:8px}
 .cta p{color:#c0c4b3;margin:0}
 </style>
   <div class="hero">
-    <svg viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e4536"/><stop offset=".55" stop-color="#5d6b52"/><stop offset="1" stop-color="#c98f5a"/></linearGradient>
-        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4945f" stop-opacity=".55"/><stop offset="1" stop-color="#2c4234"/></linearGradient>
-        <symbol id="fir" viewBox="0 0 100 220"><path d="M50 0 L64 40 L57 40 L74 80 L64 80 L84 125 L71 125 L96 175 L4 175 L29 125 L16 125 L36 80 L26 80 L43 40 L36 40 Z"/><rect x="45" y="170" width="10" height="50"/></symbol>
-      </defs>
-      <rect width="1400" height="620" fill="url(#sky)"/>
-      <circle cx="1080" cy="380" r="70" fill="#e8b57c" opacity=".55"/>
-      <path d="M0 330 L160 250 L300 300 L470 210 L640 290 L820 220 L980 280 L1150 200 L1400 270 L1400 620 L0 620Z" fill="#4c5a48"/>
-      <path d="M0 390 L200 330 L380 370 L560 310 L760 360 L940 320 L1120 360 L1400 320 L1400 620 L0 620Z" fill="#3a4a3c"/>
-      <rect y="410" width="1400" height="60" fill="url(#river)"/>
-      <path d="M0 450 L1400 440 L1400 620 L0 620Z" fill="#2a3d30"/>
-      <g fill="#223528">
-        <use href="#fir" x="560" y="330" width="40" height="88"/><use href="#fir" x="610" y="345" width="32" height="70"/><use href="#fir" x="690" y="325" width="44" height="96"/><use href="#fir" x="760" y="340" width="34" height="74"/><use href="#fir" x="830" y="330" width="40" height="88"/><use href="#fir" x="1200" y="335" width="38" height="84"/><use href="#fir" x="1260" y="345" width="30" height="66"/><use href="#fir" x="1330" y="330" width="40" height="88"/>
-      </g>
-      <g fill="#1a2a20">
-        <use href="#fir" x="640" y="380" width="70" height="154"/><use href="#fir" x="730" y="400" width="56" height="124"/><use href="#fir" x="1290" y="380" width="76" height="168"/><use href="#fir" x="1150" y="410" width="54" height="118"/>
-      </g>
-      <g fill="#142119"><use href="#fir" x="880" y="40" width="270" height="594"/></g>
-      <path d="M1015 40 L1015 520" stroke="#b96b34" stroke-width="2" opacity=".25"/>
-      <path d="M0 560 Q700 520 1400 570 L1400 620 L0 620Z" fill="#12201a"/>
-    </svg>
+    <img src="img/hero.webp" alt="Stretch Tree Service climber with a chainsaw high in a limbed fir" width="1800" height="1025" fetchpriority="high">
     <div class="in">
       <div class="tag">Serving the Columbia Gorge</div>
       <h1>Big trees,<br>handled right.</h1>
@@ -160,11 +142,24 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,42,32,.12
     <div class="head"><div class="kick">What we do</div><h2>Services</h2></div>
     <div class="grid3" id="homeSvc"></div>
   </div></div>
-  <div class="band rev"><div class="wrap">
-    <div class="score"><span class="stars">★★★★★</span><b>4.9 on Google</b><span style="font-size:14px;color:#6b7062">· 27 reviews</span></div>
-    <p class="note">Sample reviews and rating — swap in real Google reviews before launch.</p>
-    <div class="grid3" id="reviews"></div>
+  <div class="band rev"><div class="wrap owner">
+    <img src="img/owner.webp" alt="Stretch Tree Service owner in climbing gear beside the company trailer" width="900" height="1037" loading="lazy">
+    <div>
+      <div class="kick">Local &amp; owner-operated</div>
+      <h2>The guy you call is the guy in the tree.</h2>
+      <p>Stretch Tree Service is a small Gorge outfit. You get the climber on the phone, the climber at your estimate, and the climber up the tree on the day of the job.</p>
+      <p>Licensed and insured in Oregon and Washington, with the gear to handle big firs in tight spots — rigging, crane-assisted removals, and stump grinding.</p>
+      <div class="row"><a class="btn" href="#contact">Request a Free Quote</a></div>
+    </div>
   </div></div>
+  <div class="band"><div class="wrap">
+    <div class="head"><div class="kick">Recent work</div><h2>Out in the Gorge</h2></div>
+    <div class="grid3">
+      <figure class="shot"><img src="img/removal.webp" alt="Large log section lifted by crane over a backyard" width="900" height="1060" loading="lazy"><figcaption>Crane-assisted removal</figcaption></figure>
+      <figure class="shot"><img src="img/sectional.webp" alt="Climber taking down a tall fir in sections" width="900" height="1084" loading="lazy"><figcaption>Sectional fir takedown</figcaption></figure>
+      <figure class="shot"><img src="img/stump.webp" alt="Stump grinder working beside a shed with Gorge hills behind" width="900" height="967" loading="lazy"><figcaption>Stump grinding</figcaption></figure>
+    </div>
+  </div</div></div>
 </section>
 
 <!-- ================= SERVICES ================= -->
@@ -182,6 +177,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,42,32,.12
 .svc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .svc li{background:#fff;border:1px solid var(--line);padding:14px 18px 14px 46px;position:relative;font-size:15px}
 .svc li::before{content:"";position:absolute;left:18px;top:21px;width:12px;height:7px;border-left:3px solid var(--wood);border-bottom:3px solid var(--wood);transform:rotate(-45deg)}
+.svc .pic{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 22%;margin-bottom:14px;border:1px solid var(--line)}
 .svc .fine{font-size:13.5px;color:#7b7f70;margin:12px 0 0}
 @media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
@@ -285,6 +281,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wood);ba
       </form>
     </div>
     <aside class="side">
+      <img src="img/logo.webp" alt="Stretch Tree Service logo" width="640" height="679" style="width:min(100%,300px);height:auto;margin:0 auto;display:block;background:var(--forest);padding:18px;box-sizing:border-box">
       <div class="box"><h3>Call or text</h3><a class="ph" href="tel:+15413994222">(541) 399-4222</a><p style="margin-top:8px">Send a photo by text for the fastest answer.</p><p style="margin-top:14px;font-size:14px">Licensed &amp; insured<br>OR CCB #263245<br>WA&nbsp;L&amp;I #STRETTS745L6</p></div>
       <div class="box"><h3>Hours</h3><p>Mon–Fri · 7am – 6pm<br>Sat · by appointment<br>Storm damage · call anytime</p></div>
       <div class="box"><h3>Service area</h3><ul class="area"><li>Hood River</li><li>White Salmon</li><li>The Dalles</li><li>Underwood</li><li>Trout Lake</li><li>Odell</li><li>Parkdale</li><li>Bingen</li><li>Lyle</li><li>Mosier</li><li>Carson</li><li>Stevenson</li><li>Cascade Locks</li></ul></div>
