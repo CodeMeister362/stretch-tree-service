@@ -4,7 +4,7 @@
    PICTURE: real job photos — climber up a limbed fir, crane picks, stump grinder
    COLOUR and TYPE: forest #1a2a20 / bone #f4efe3 / wood #b96b34 · Oswald + Work Sans (design 1a)
    LAYOUT: sticky dark nav, full-bleed hero, trust strip, card grids, dark CTA band, footer */
-:root{color-scheme:light;--forest:#1a2a20;--pine:#24382a;--deep:#12201a;--bone:#f4efe3;--sand:#efe9db;--wood:#b96b34;--wood-lt:#d69a63;--ink:#24261f;--mute:#5c6055;--line:#e2dccc;--star:#e8a23d}
+:root{color-scheme:light;--forest:#1a2a20;--pine:#24382a;--deep:#12201a;--bone:#f4efe3;--sand:#efe9db;--wood:#b96b34;--wood-lt:#d69a63;--wood-text:#8f4f22;--ink:#24261f;--mute:#5c6055;--line:#e2dccc;--star:#e8a23d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.6 'Work Sans',system-ui,sans-serif;overflow-x:clip}
@@ -12,12 +12,12 @@ h1,h2,h3,.o{font-family:'Oswald','Arial Narrow',sans-serif;text-transform:upperc
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(48px,6vw,80px) max(5vw,18px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;font:600 16px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:2px solid var(--wood);background:var(--wood);color:#1c1a14;cursor:pointer;transition:background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;font:600 16px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:2px solid var(--wood);background:var(--wood);color:#000;cursor:pointer;transition:background .15s}
 .btn:hover{background:var(--wood-lt);border-color:var(--wood-lt)}
 .btn.ghost{background:transparent;color:var(--bone);border-color:rgba(245,241,232,.4)}
 .btn.ghost:hover{border-color:var(--bone)}
 :focus-visible{outline:3px solid var(--wood-lt);outline-offset:3px}
-.kick{font:500 13px/1 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--wood)}
+.kick{font:500 13px/1 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--wood-text)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 
@@ -30,7 +30,7 @@ a{color:inherit}
 .logo span small{display:block;font-size:11.5px;letter-spacing:.34em;color:#b0b3a3;margin-top:3px}
 .links{display:flex;gap:30px;font:500 15px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .links a{text-decoration:none;color:#e7e3d6;padding:10px 0}
-.links a.on,.links a:hover{color:var(--wood)}
+.links a.on,.links a:hover{color:var(--wood-lt)}
 .callbox{display:flex;align-items:center;gap:18px}
 .call{text-align:right;line-height:1.15;text-decoration:none}
 .call small{display:block;font-size:11px;color:#9ba08e;text-transform:uppercase;letter-spacing:.1em}
@@ -79,7 +79,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,42,32,.12
 .quote p{font-size:15.5px;color:#3f433a;margin:10px 0 16px}
 .quote footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;color:var(--ink);margin-top:auto}
 .quote cite{font-style:normal;font-weight:600}
-.quote footer span{color:#7b7f70}
+.quote footer span{color:#6a6e60}
 .revlink{text-align:center;margin-top:12px}
 .btn.dark{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn.dark:hover{background:var(--ink);color:var(--bone)}
@@ -110,7 +110,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,42,32,.12
 .svc li{background:#fff;border:1px solid var(--line);padding:14px 18px 14px 46px;position:relative;font-size:15px}
 .svc li::before{content:"";position:absolute;left:18px;top:21px;width:12px;height:7px;border-left:3px solid var(--wood);border-bottom:3px solid var(--wood);transform:rotate(-45deg)}
 .svc .pic{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 22%;margin-bottom:14px;border:1px solid var(--line)}
-.svc .fine{font-size:13.5px;color:#7b7f70;margin:12px 0 0}
+.svc .fine{font-size:13.5px;color:#6a6e60;margin:12px 0 0}
 @media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
 .step{background:var(--pine);color:var(--bone);padding:28px}
@@ -135,18 +135,18 @@ form .sub{color:var(--mute);margin:0 0 24px}
 @media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 label{font-weight:600;font-size:14px}
-label em{color:var(--wood);font-style:normal}
+label em{color:var(--wood-text);font-style:normal}
 input,select,textarea{font:16px 'Work Sans',sans-serif;padding:12px 14px;min-height:48px;border:1.5px solid #cfc8b6;background:#fbf9f4;color:var(--ink);border-radius:0;width:100%}
 textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wood);background:#fff}
 .bad{border-color:#b3412b!important}
 .err{color:#b3412b;font-size:13px;min-height:0}
-.count{font-size:12.5px;color:#7b7f70;align-self:flex-end;margin-top:-4px}
+.count{font-size:12.5px;color:#6a6e60;align-self:flex-end;margin-top:-4px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
 .checks label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid #cfc8b6;padding:10px 14px;min-height:44px;cursor:pointer;background:#fbf9f4}
 .checks input{width:18px;height:18px;min-height:0;accent-color:var(--wood)}
 .checks label:has(input:checked){border-color:var(--wood);background:#f7ece2}
-.formnote{font-size:13px;color:#7b7f70;margin:14px 0 0}
+.formnote{font-size:13px;color:#6a6e60;margin:14px 0 0}
 .done{text-align:center;padding:40px 10px}
 .done .big{width:72px;height:72px;margin:0 auto 18px;background:var(--pine);display:grid;place-items:center;color:var(--wood-lt);font-size:36px}
 .side{display:grid;gap:18px}
@@ -168,18 +168,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wood);ba
 .site-foot a:hover{color:var(--wood-lt)}
 .site-foot .brand img{width:64px;height:64px;border-radius:50%;border:2px solid var(--wood)}
 .site-foot .brand p{margin:12px 0 0;max-width:300px}
-.site-foot .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:#7d8271}
+.site-foot .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:#959a88}
 @media(max-width:900px){.site-foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.site-foot .cols{grid-template-columns:minmax(0,1fr)}}
 .crumbs{font-size:13.5px;color:#a7ab99;margin:0 0 4px}
-.crumbs a{color:#d9d5c7;text-decoration:none}.crumbs a:hover{color:var(--wood-lt)}
+.crumbs a{color:#d9d5c7;text-decoration:underline;text-underline-offset:3px}.crumbs a:hover{color:var(--wood-lt)}
 .phero .row{margin-top:26px}
 .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 .prose h2{font-size:clamp(28px,3.4vw,36px);margin:0 0 14px}
 .prose h2:not(:first-child){margin-top:40px}
 .prose p{font-size:17px;color:#3f433a;margin:0 0 16px;max-width:640px}
-.prose a{color:var(--wood);font-weight:600}
+.prose a{color:var(--wood-text);font-weight:600}
+.prose .more a{color:var(--ink)}
 .ticks{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
 .ticks li{background:#fff;border:1px solid var(--line);padding:14px 18px 14px 46px;position:relative;font-size:15.5px}
 .ticks li::before{content:"";position:absolute;left:18px;top:21px;width:12px;height:7px;border-left:3px solid var(--wood);border-bottom:3px solid var(--wood);transform:rotate(-45deg)}
@@ -214,3 +215,5 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wood);ba
 .dots span{width:9px;height:9px;border-radius:50%;background:#cfc8b6}
 .dots span.on{background:var(--wood)}
 .carousel.static .cnav{display:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--wood);color:#000;padding:12px 18px;font:600 15px 'Oswald',sans-serif;text-transform:uppercase;text-decoration:none}
+.skip:focus{top:12px}

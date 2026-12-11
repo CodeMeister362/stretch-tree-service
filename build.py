@@ -207,7 +207,7 @@ def nav(depth, active):
     <div class="callbox">
       <a class="call" href="tel:{TEL}"><small>Call today</small><span>{PHONE}</span></a>
       <a class="btn" href="{h('contact')}">Request a Quote</a>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
     </div>
   </div>
 </header>'''
@@ -236,7 +236,7 @@ def page(slug, depth, active, title, desc, ld, main, show_cta=True, page_id=""):
     PAGES.append(slug)
     root = ("../" * depth) if PREVIEW else "/"
     attrs = f' data-root="{root}" data-page="{page_id or slug or "home"}"' + (' data-preview="1"' if PREVIEW else "")
-    doc = (head(title, desc, slug, depth, ld) + f"\n<body{attrs}>\n" + nav(depth, active) + "\n<main>\n" + main + "\n</main>\n"
+    doc = (head(title, desc, slug, depth, ld) + f"\n<body{attrs}>\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n" + nav(depth, active) + "\n<main id=\"main\" tabindex=\"-1\">\n" + main + "\n</main>\n"
            + (cta(depth) + "\n" if show_cta else "") + footer(depth) + f'\n<script src="{asset("site.js", depth)}"></script>\n</body>\n</html>\n')
     p = OUT / (slug if slug else "") / "index.html" if slug != "404" else OUT / "404.html"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -278,7 +278,7 @@ def phero(kick, h1, lead, crumbs=None, buttons=True, depth=1, service=None):
 
 def review_card(r):
     t, n, tag, _ = r
-    return (f'<blockquote class="quote"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“{e(t)}”</p>'
+    return (f'<blockquote class="quote"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><p>“{e(t)}”</p>'
             f'<footer><cite>{e(n)}</cite><span>{e(tag)}</span></footer></blockquote>')
 
 def reviews_block(tags=None, heading="What customers say", band_cls="band"):
@@ -482,19 +482,19 @@ main = phero("Contact", "Get your free estimate", "Tell us about the job. We'll 
         <input type="hidden" name="form-name" value="quote">
         <p hidden><label>Leave this empty <input name="company"></label></p>
         <h2>Request a quote</h2>
-        <p class="sub">Fields marked <em style="color:var(--wood);font-style:normal">*</em> are required.</p>
+        <p class="sub">Fields marked <em>*</em> are required.</p>
         <div class="f2">
-          <div class="fld"><label for="q-name">Name <em>*</em></label><input id="q-name" name="name" autocomplete="name" required minlength="2" maxlength="60" spellcheck="false"><span class="err"></span></div>
-          <div class="fld"><label for="q-phone">Phone <em>*</em></label><input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="14" maxlength="14" placeholder="(541) 555-0123"><span class="err"></span></div>
+          <div class="fld"><label for="q-name">Name <em>*</em></label><input id="q-name" name="name" autocomplete="name" required minlength="2" maxlength="60" spellcheck="false"><span class="err" aria-live="polite"></span></div>
+          <div class="fld"><label for="q-phone">Phone <em>*</em></label><input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="14" maxlength="14" placeholder="(541) 555-0123"><span class="err" aria-live="polite"></span></div>
         </div>
         <div class="f2">
-          <div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" spellcheck="false"><span class="err"></span></div>
+          <div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" spellcheck="false"><span class="err" aria-live="polite"></span></div>
           <div class="fld"><label for="q-town">Town <em>*</em></label>
-            <select id="q-town" name="town" required><option value="">Choose…</option>{form_towns}<option>Other</option></select><span class="err"></span></div>
+            <select id="q-town" name="town" required><option value="">Choose…</option>{form_towns}<option>Other</option></select><span class="err" aria-live="polite"></span></div>
         </div>
         <div class="fld"><label>What do you need?</label><div class="checks" id="q-svc">{form_checks}</div></div>
-        <div class="fld"><label for="q-msg">About the job <em>*</em></label><textarea id="q-msg" name="message" placeholder="Size and type of tree, how close to the house, access for equipment…" required minlength="10" maxlength="1500"></textarea><span class="err"></span><span class="count" id="q-count">0 / 1500</span></div>
-        <div class="fld"><label for="q-photo">Photo (optional, under 8 MB)</label><input id="q-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" style="padding:10px"><span class="err"></span></div>
+        <div class="fld"><label for="q-msg">About the job <em>*</em></label><textarea id="q-msg" name="message" placeholder="Size and type of tree, how close to the house, access for equipment…" required minlength="10" maxlength="1500"></textarea><span class="err" aria-live="polite"></span><span class="count" id="q-count">0 / 1500</span></div>
+        <div class="fld"><label for="q-photo">Photo (optional, under 8 MB)</label><input id="q-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" style="padding:10px"><span class="err" aria-live="polite"></span></div>
         <button class="btn" id="q-send" type="submit" style="width:100%">Send Quote Request</button>
         <p class="formnote">Prefer to talk? Call {PHONE}.</p>
       </form>

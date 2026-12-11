@@ -25,6 +25,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stretchtreeservice.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://stretchtreeservice.com/contact/"}]}]}</script>
 </head>
 <body data-root="/" data-page="contact">
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="/"><img src="/img/badge.png" alt="" width="46" height="46"><span><i>Stretch</i><small>Tree Service</small></span></a>
@@ -37,11 +38,11 @@
     <div class="callbox">
       <a class="call" href="tel:+15413994222"><small>Call today</small><span>(541) 399-4222</span></a>
       <a class="btn" href="/contact/">Request a Quote</a>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
     </div>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <section class="band phero"><div class="wrap">
   <p class="crumbs"><a href="/">Home</a> / Contact</p>
   <h1>Get your free estimate</h1>
@@ -53,19 +54,19 @@
         <input type="hidden" name="form-name" value="quote">
         <p hidden><label>Leave this empty <input name="company"></label></p>
         <h2>Request a quote</h2>
-        <p class="sub">Fields marked <em style="color:var(--wood);font-style:normal">*</em> are required.</p>
+        <p class="sub">Fields marked <em>*</em> are required.</p>
         <div class="f2">
-          <div class="fld"><label for="q-name">Name <em>*</em></label><input id="q-name" name="name" autocomplete="name" required minlength="2" maxlength="60" spellcheck="false"><span class="err"></span></div>
-          <div class="fld"><label for="q-phone">Phone <em>*</em></label><input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="14" maxlength="14" placeholder="(541) 555-0123"><span class="err"></span></div>
+          <div class="fld"><label for="q-name">Name <em>*</em></label><input id="q-name" name="name" autocomplete="name" required minlength="2" maxlength="60" spellcheck="false"><span class="err" aria-live="polite"></span></div>
+          <div class="fld"><label for="q-phone">Phone <em>*</em></label><input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="14" maxlength="14" placeholder="(541) 555-0123"><span class="err" aria-live="polite"></span></div>
         </div>
         <div class="f2">
-          <div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" spellcheck="false"><span class="err"></span></div>
+          <div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" spellcheck="false"><span class="err" aria-live="polite"></span></div>
           <div class="fld"><label for="q-town">Town <em>*</em></label>
-            <select id="q-town" name="town" required><option value="">Choose…</option><option>Hood River</option><option>White Salmon</option><option>The Dalles</option><option>Underwood</option><option>Trout Lake</option><option>Odell</option><option>Parkdale</option><option>Bingen</option><option>Lyle</option><option>Mosier</option><option>Carson</option><option>Stevenson</option><option>Cascade Locks</option><option>Other</option></select><span class="err"></span></div>
+            <select id="q-town" name="town" required><option value="">Choose…</option><option>Hood River</option><option>White Salmon</option><option>The Dalles</option><option>Underwood</option><option>Trout Lake</option><option>Odell</option><option>Parkdale</option><option>Bingen</option><option>Lyle</option><option>Mosier</option><option>Carson</option><option>Stevenson</option><option>Cascade Locks</option><option>Other</option></select><span class="err" aria-live="polite"></span></div>
         </div>
         <div class="fld"><label>What do you need?</label><div class="checks" id="q-svc"><label><input type="checkbox" name="services" value="Tree Removal" data-slug="tree-removal">Tree Removal</label><label><input type="checkbox" name="services" value="Hazard Tree Removal" data-slug="hazard-tree-removal">Hazard Tree Removal</label><label><input type="checkbox" name="services" value="Tree Trimming" data-slug="tree-trimming">Tree Trimming</label><label><input type="checkbox" name="services" value="Stump Grinding" data-slug="stump-grinding">Stump Grinding</label><label><input type="checkbox" name="services" value="Lot Clearing" data-slug="lot-clearing">Lot Clearing</label><label><input type="checkbox" name="services" value="Storm &amp; Emergency" data-slug="storm-damage-cleanup">Storm &amp; Emergency</label></div></div>
-        <div class="fld"><label for="q-msg">About the job <em>*</em></label><textarea id="q-msg" name="message" placeholder="Size and type of tree, how close to the house, access for equipment…" required minlength="10" maxlength="1500"></textarea><span class="err"></span><span class="count" id="q-count">0 / 1500</span></div>
-        <div class="fld"><label for="q-photo">Photo (optional, under 8 MB)</label><input id="q-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" style="padding:10px"><span class="err"></span></div>
+        <div class="fld"><label for="q-msg">About the job <em>*</em></label><textarea id="q-msg" name="message" placeholder="Size and type of tree, how close to the house, access for equipment…" required minlength="10" maxlength="1500"></textarea><span class="err" aria-live="polite"></span><span class="count" id="q-count">0 / 1500</span></div>
+        <div class="fld"><label for="q-photo">Photo (optional, under 8 MB)</label><input id="q-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" style="padding:10px"><span class="err" aria-live="polite"></span></div>
         <button class="btn" id="q-send" type="submit" style="width:100%">Send Quote Request</button>
         <p class="formnote">Prefer to talk? Call (541) 399-4222.</p>
       </form>
